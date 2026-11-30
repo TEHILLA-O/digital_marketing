@@ -208,7 +208,7 @@ A working learning project. It has no real users or money, and no performance nu
 
 ## Licence
 
-There is no licence file yet, so by default all rights are reserved.
+MIT. See [LICENSE](LICENSE).
 
 ## Disclaimer
 
