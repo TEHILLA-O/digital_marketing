@@ -9,7 +9,7 @@
         <div class="balance">@account.Currency @account.ProjectedBalance.ToString("N2")</div>
         <p class="muted">Balances are projected from the immutable double-entry ledger.</p>
         <div class="row">
-            <button @onclick="Deposit">Demo deposit £100</button>
+            <button @onclick="Deposit">Deposit £100</button>
             <button class="secondary" @onclick="Withdraw">Withdraw £50</button>
         </div>
         <p class="error">@error</p>
@@ -30,7 +30,7 @@
     {
         try
         {
-            var result = await Api.DepositAsync(new CreateDepositRequest(AccountId, 100m, "GBP", "Demo deposit"), Guid.NewGuid().ToString("N"), CancellationToken.None);
+            var result = await Api.DepositAsync(new CreateDepositRequest(AccountId, 100m, "GBP", "Deposit"), Guid.NewGuid().ToString("N"), CancellationToken.None);
             info = $"Deposit {result?.Status} {result?.Reference}";
             account = await Api.AccountAsync(AccountId, CancellationToken.None);
         }
@@ -41,7 +41,7 @@
     {
         try
         {
-            var result = await Api.WithdrawAsync(new CreateWithdrawalRequest(AccountId, 50m, "GBP", "Demo withdrawal"), Guid.NewGuid().ToString("N"), CancellationToken.None);
+            var result = await Api.WithdrawAsync(new CreateWithdrawalRequest(AccountId, 50m, "GBP", "Withdrawal"), Guid.NewGuid().ToString("N"), CancellationToken.None);
             info = $"Withdrawal {result?.Status} {result?.Reference}";
             account = await Api.AccountAsync(AccountId, CancellationToken.None);
         }
